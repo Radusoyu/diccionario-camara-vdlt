@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Diccionario Visual de Cámara · Vive de lo Tuyo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0008; --surface:#110d18; --card:#160e20; --border:#2a1f38;
+  --lime:#C8F135; --purple:#7C3AED; --purple2:#9f60f5;
+  --white:#F2EEF8; --muted:#6b5f82; --dim:#3a2e50;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--white)}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,0,8,0.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;display:flex;align-items:center;gap:6px;
+  height:52px;overflow-x:auto;flex-wrap:nowrap;
+}
+nav::-webkit-scrollbar{height:0}
+.nav-brand{
+  font-family:'Bebas Neue';font-size:17px;letter-spacing:.12em;
+  color:var(--lime);margin-right:12px;white-space:nowrap;
+  text-decoration:none;flex-shrink:0;
+}
+.npill{
+  font-size:11px;font-weight:500;padding:5px 13px;border-radius:20px;
+  cursor:pointer;border:1px solid transparent;background:transparent;
+  transition:all .18s;white-space:nowrap;flex-shrink:0;
+  color:var(--muted);font-family:'Outfit';
+}
+.npill:hover{color:var(--white);border-color:var(--border)}
+.npill.on{color:var(--lime);border-color:var(--lime);background:rgba(200,241,53,.07)}
+.npill[data-cat="pla"].on{color:#a78bfa;border-color:#a78bfa;background:rgba(167,139,250,.07)}
+.npill[data-cat="ang"].on{color:#f472b6;border-color:#f472b6;background:rgba(244,114,182,.07)}
+.npill[data-cat="len"].on{color:#fbbf24;border-color:#fbbf24;background:rgba(251,191,36,.07)}
+.npill[data-cat="vel"].on{color:#34d399;border-color:#34d399;background:rgba(52,211,153,.07)}
+.npill[data-cat="cam"].on{color:#60a5fa;border-color:#60a5fa;background:rgba(96,165,250,.07)}
+
+.hero{
+  padding:72px 32px 52px;border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.05;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;position:relative}
+.hero h1{font-family:'Bebas Neue';font-size:clamp(52px,9vw,104px);line-height:.88;letter-spacing:.02em;position:relative}
+.hero h1 .lime{color:var(--lime)}
+.hero h1 .pur{color:var(--purple2)}
+.hero-desc{font-size:15px;color:var(--muted);margin-top:16px;max-width:540px;line-height:1.65;position:relative}
+.hero-stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;position:relative}
+.stat-n{font-family:'Bebas Neue';font-size:32px;color:var(--lime)}
+.stat-l{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-5px}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:28px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  color:var(--lime);text-decoration:none;
+  border:1px solid rgba(200,241,53,.3);padding:8px 18px;border-radius:24px;
+  transition:all .2s;position:relative;
+}
+.hero-cta:hover{background:rgba(200,241,53,.08);border-color:var(--lime)}
+.hero-cta svg{width:14px;height:14px;flex-shrink:0}
+
+section{padding:48px 32px;border-bottom:1px solid var(--border)}
+.sec-hd{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-title{font-family:'Bebas Neue';font-size:28px;letter-spacing:.06em;color:var(--lime)}
+.sec-count{font-size:11px;color:var(--muted)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+
+.card-img{
+  width:100%;aspect-ratio:16/9;object-fit:cover;
+  display:block;border-bottom:1px solid var(--border);
+}
+
+.card-body{padding:16px 18px 20px}
+.cbadge{
+  display:inline-block;font-size:9px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;margin-bottom:8px;
+}
+.cen{font-family:'Bebas Neue';font-size:22px;letter-spacing:.04em;line-height:1;margin-bottom:2px;color:var(--white)}
+.ces{font-size:11px;color:var(--muted);margin-bottom:10px;font-style:italic}
+.cdesc{font-size:12.5px;line-height:1.6;color:#b0a8c4;margin-bottom:10px}
+.cuse strong{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--muted)}
+.cuse{font-size:11.5px;color:#8a7ea8;line-height:1.5}
+.cprompt{
+  margin-top:12px;padding:8px 10px;
+  background:#060410;border-radius:8px;
+  border-left:2px solid var(--ac,var(--lime));
+}
+.cprompt-l{font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;color:var(--ac,var(--lime))}
+.cprompt code{font-family:'JetBrains Mono';font-size:10px;color:#6b5f82;line-height:1.6}
+
+[data-cat="mov"]{--ac:#C8F135}
+[data-cat="pla"]{--ac:#a78bfa}
+[data-cat="ang"]{--ac:#f472b6}
+[data-cat="len"]{--ac:#fbbf24}
+[data-cat="vel"]{--ac:#34d399}
+[data-cat="cam"]{--ac:#60a5fa}
+.card[data-cat] .cbadge{color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.card[data-cat]:hover{border-color:color-mix(in srgb,var(--ac) 30%,transparent)}
+
+footer{
+  padding:40px 32px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-brand{font-family:'Bebas Neue';font-size:22px;letter-spacing:.1em;color:var(--lime)}
+.footer-link{
+  font-size:12px;color:var(--muted);text-decoration:none;
+  border:1px solid var(--border);padding:6px 16px;border-radius:20px;transition:all .2s;
+}
+.footer-link:hover{color:var(--lime);border-color:rgba(200,241,53,.4)}
+.footer-copy{font-size:11px;color:var(--dim);width:100%}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="https://www.skool.com/vivedelotuyo/about" target="_blank">VIVE DE LO TUYO</a>
+  <button class="npill on"  data-cat="all" onclick="fc('all',this)">Todos</button>
+  <button class="npill" data-cat="mov" onclick="fc('mov',this)">Movimientos</button>
+  <button class="npill" data-cat="pla" onclick="fc('pla',this)">Planos</button>
+  <button class="npill" data-cat="ang" onclick="fc('ang',this)">Ángulos</button>
+  <button class="npill" data-cat="len" onclick="fc('len',this)">Lentes</button>
+  <button class="npill" data-cat="vel" onclick="fc('vel',this)">Velocidad</button>
+  <button class="npill" data-cat="cam" onclick="fc('cam',this)">Estabilización</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-eye">Módulo 03 · Dirección de vídeo con IA · Vive de lo Tuyo</div>
+  <h1><span class="lime">DICCIONARIO</span><br><span class="pur">VISUAL</span><br><span class="lime">DE CÁMARA</span></h1>
+  <p class="hero-desc">16 infografías cinematográficas cubriendo 46 términos. Inglés, español y prompts exactos para IA generativa de vídeo.</p>
+  <div class="hero-stats">
+    <div><div class="stat-n">8</div><div class="stat-l">Movimientos</div></div>
+    <div><div class="stat-n" style="color:#a78bfa">2</div><div class="stat-l">Planos</div></div>
+    <div><div class="stat-n" style="color:#f472b6">2</div><div class="stat-l">Ángulos</div></div>
+    <div><div class="stat-n" style="color:#fbbf24">2</div><div class="stat-l">Lentes</div></div>
+    <div><div class="stat-n" style="color:#34d399">1</div><div class="stat-l">Velocidad</div></div>
+    <div><div class="stat-n" style="color:#60a5fa">1</div><div class="stat-l">Rig</div></div>
+  </div>
+  <a class="hero-cta" href="https://www.skool.com/vivedelotuyo/about" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+      <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+    Únete a la comunidad en Skool
+  </a>
+</div>
+
+<section data-cat="mov" id="sec-mov">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#C8F135">Movimientos de cámara</div>
+  <div class="sec-count">8 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095353_09c92ba3-99a4-4ffa-ba6c-7d8aabd572d5.png" alt="Zoom In" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Zoom In</div>
+    <div class="ces">Acercamiento óptico</div>
+    <div class="cdesc">El objetivo amplía ópicamente el sujeto. La cámara no se desplaza. El sujeto llena cada vez más el encuadre.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Tensión creciente · Marcar momentos clave · Centrar atención en un detalle</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>slow zoom in · fast zoom in</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095747_3312c39a-4d6f-4cc5-b7cb-e47ee933ff70.png" alt="Zoom Out" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Zoom Out</div>
+    <div class="ces">Alejamiento óptico</div>
+    <div class="cdesc">El objetivo se reduce mostrando más contexto alrededor del sujeto. Cámara estática, cambio óptico.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Soledad · Revelar escala · Finales narrativos potentes</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>slow zoom out · zoom out reveal</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095802_88bb8388-e85d-4085-b355-8eb34f574cbd.png" alt="Pan / Tilt" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Pan / Tilt</div>
+    <div class="ces">Panorámica horizontal / Inclinación vertical</div>
+    <div class="cdesc">Pan: la cámara gira horizontalmente sobre su eje fijo. Tilt: gira verticalmente. Ninguna se desplaza.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Pan → revelar entorno lateral · Tilt → revelar altura o escala</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>slow pan right · pan left · slow tilt up · tilt down to feet</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095755_d3288248-76d5-4643-9e02-c18798618cc5.png" alt="Dolly In / Dolly Out" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Dolly In / Dolly Out</div>
+    <div class="ces">Aproximación y alejamiento físico</div>
+    <div class="cdesc">La cámara se desplaza físicamente sobre raíles hacia el sujeto o alejándose. Perspectiva orgánica, diferente al zoom.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Dolly In → intimidad emocional · Dolly Out → revelar escala o sensación de pérdida</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>slow dolly in · cinematic push in · slow pull back reveal</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095809_031785d2-a371-41f1-9020-5a08dc95a82c.png" alt="Tracking Shot" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Tracking Shot</div>
+    <div class="ces">Travelling lateral</div>
+    <div class="cdesc">La cámara se mueve lateralmente en paralelo al sujeto. El sujeto queda centrado mientras el fondo cambia.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Acción · Persecuciones · Acompañar a un personaje mientras camina</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>side tracking shot following subject · lateral tracking</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095816_9e0420fe-4c79-4dc7-b1ec-2f3dfa9e8be9.png" alt="Orbit Shot / 360°" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Orbit Shot / 360°</div>
+    <div class="ces">Plano orbital</div>
+    <div class="cdesc">La cámara gira alrededor del sujeto describiendo un círculo completo o parcial. El sujeto siempre en el centro.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Presentar personajes o productos de forma épica · Momentos clave de narrativa</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>orbit shot around subject · 360 camera rotation</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095823_4dbae0ff-0a16-40a6-a189-c59e2487b9ac.png" alt="Crane Shot / Drone Shot" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Crane Shot / Drone Shot</div>
+    <div class="ces">Plano de grúa / Plano de dron</div>
+    <div class="cdesc">Crane: movimiento vertical amplio desde una grúa. Drone: vista aérea desde arriba con movimiento fluido.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Establishing shots épicos · Revelar escala · Intros y outros cinematográficos</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>crane shot descending · rising crane reveal · aerial drone shot · bird's eye view</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="mov">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095831_0b45bcab-eb31-4a6d-ac84-398d9b008f03.png" alt="Whip Pan / Dolly Zoom" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Movimiento</span>
+    <div class="cen">Whip Pan / Dolly Zoom</div>
+    <div class="ces">Barrido rápido / Efecto vértigo</div>
+    <div class="cdesc">Whip Pan: panorámica a velocidad extrema con desenfoque total. Dolly Zoom: zoom y movimiento físico en sentido opuesto.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Whip Pan → transiciones dinámicas · Dolly Zoom → desorientación o impacto emocional</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>whip pan transition · fast pan motion blur · Hitchcock zoom · dolly zoom vertigo effect</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section data-cat="pla" id="sec-pla">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#a78bfa">Planos y encuadres</div>
+  <div class="sec-count">2 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="pla">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095839_60eeabc8-43e1-4787-8d44-4847302530fa.png" alt="Escala de planos" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Plano</span>
+    <div class="cen">Escala de planos</div>
+    <div class="ces">De gran plano general a primerísimo primer plano</div>
+    <div class="cdesc">EWS: sujeto diminuto en entorno épico. WS: cuerpo completo. Medium: cintura arriba. MCU: hombros arriba. CU: rostro. ECU: solo ojos o boca.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Cada plano transmite una distancia emocional diferente al espectador</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>extreme wide shot · wide shot · medium shot · close-up · extreme close-up</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="pla">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095847_8dd47ce6-6b72-471b-85b4-7997d1ab3afa.png" alt="Two Shot / Over the Shoulder" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Plano</span>
+    <div class="cen">Two Shot / Over the Shoulder</div>
+    <div class="ces">Plano de dos / Sobre el hombro</div>
+    <div class="cdesc">Two Shot: dos personajes en el mismo encuadre, relación visible. OTS: cámara detrás de un personaje mirando al otro.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Diálogos · Conversaciones · Mostrar dinámicas entre dos personas</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>two shot both subjects in frame · over the shoulder shot · OTS shot</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section data-cat="ang" id="sec-ang">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#f472b6">Ángulos</div>
+  <div class="sec-count">2 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="ang">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095403_a04b5836-7a9b-4295-9e67-e429152507ac.png" alt="Low Angle / High Angle" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Ángulo</span>
+    <div class="cen">Low Angle / High Angle</div>
+    <div class="ces">Contrapicado / Picado</div>
+    <div class="cdesc">Low Angle (contrapicado): cámara desde abajo, sujeto parece poderoso. High Angle (picado): desde arriba, sujeto parece vulnerable.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Contrapicado → poder, dominio, monumentalidad · Picado → vulnerabilidad, control externo</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>low angle shot looking up · hero angle · high angle shot looking down</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="ang">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095855_9e5b6bcd-a734-48ec-bd5f-2442f5484def.png" alt="Todos los ángulos" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Ángulo</span>
+    <div class="cen">Todos los ángulos</div>
+    <div class="ces">Eye level · Cenital · Holandés · Perfil</div>
+    <div class="cdesc">Eye level: neutro, honesto. Cenital (overhead): 90° desde arriba, artístico. Dutch angle: cámara inclinada, tensión. Profile: de perfil, elegante.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Eye level → igualdad · Overhead → divino o flatlay · Dutch → tensión psicológica · Profile → elegancia</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>eye level shot · overhead top-down · Dutch angle tilted · profile shot side view · worm's eye view</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section data-cat="len" id="sec-len">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#fbbf24">Lentes y óptica</div>
+  <div class="sec-count">2 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="len">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095903_305f25c8-341c-475b-910b-22e40b54a177.png" alt="Focal lengths" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Lente</span>
+    <div class="cen">Focal lengths</div>
+    <div class="ces">Gran angular · Estándar · Teleobjetivo</div>
+    <div class="cdesc">16mm (wide): campo amplio, distorsión en bordes, perspectiva exagerada. 50mm (estándar): visión natural. 135mm (tele): perspectiva comprimida, fondo aplastado.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Wide → paisajes épicos, inmersión · 50mm → narración neutral · Tele → aislar sujeto, bokeh pronunciado</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>shot on 16mm wide lens · 50mm prime natural · shot on 135mm telephoto compressed perspective</code>
+    </div>
+  </div>
+</div>
+<div class="card" data-cat="len">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095911_0c0f8e18-cca4-40a0-90c9-e33f8671b094.png" alt="Lentes especiales" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Lente</span>
+    <div class="cen">Lentes especiales</div>
+    <div class="ces">Fisheye · Macro · Anamórfico</div>
+    <div class="cdesc">Fisheye: distorsión convexa extrema, ~180°. Macro: detalle extremo a distancia mínima. Anamórfico: formato cinemascope con flares horizontales.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Fisheye → estética extrema, acción · Macro → producto premium, texturas · Anamórfico → look de película Hollywood</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>fisheye lens extreme distortion · macro lens extreme detail · anamorphic cinematic lens flares</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section data-cat="vel" id="sec-vel">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#34d399">Velocidad y tiempo</div>
+  <div class="sec-count">1 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="vel">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095919_cf01e99a-2932-4d77-95a4-d7f23d0e99af.png" alt="Velocidad y tiempo" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Velocidad</span>
+    <div class="cen">Velocidad y tiempo</div>
+    <div class="ces">Slow mo · Time-lapse · Hyperlapse · Fast motion</div>
+    <div class="cdesc">Slow motion: graba a más fps, ralentiza. Time-lapse: comprime el tiempo, cámara fija. Hyperlapse: time-lapse con movimiento. Fast motion: aceleración.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Slow mo → impacto dramático · Time-lapse → paso del tiempo · Hyperlapse → recorridos dinámicos</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>slow motion 120fps · time-lapse · hyperlapse through city · fast motion overcranked</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section data-cat="cam" id="sec-cam">
+<div class="sec-hd">
+  <div class="sec-title" style="color:#60a5fa">Estabilización y rig</div>
+  <div class="sec-count">1 infografías</div>
+  <div class="sec-line"></div>
+</div>
+<div class="grid">
+<div class="card" data-cat="cam">
+  <img class="card-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_2yK5LCexBFrcYw5bRi72buJ9IWs/hf_20260514_095927_7d8bd86e-7a44-4a15-afbe-3044b8719a75.png" alt="Estabilización y rig" loading="lazy">
+  <div class="card-body">
+    <span class="cbadge">Cámara</span>
+    <div class="cen">Estabilización y rig</div>
+    <div class="ces">Handheld · Steadicam · Trípode · POV</div>
+    <div class="cdesc">Handheld: temblor orgánico, sensación documental. Steadicam: fluido y profesional. Trípode: completamente estático. POV: los ojos del personaje.</div>
+    <div class="cuse"><strong>Cuándo usarlo</strong>Handheld → autenticidad, urgencia · Steadicam → elegancia · Trípode → peso narrativo · POV → inmersión total</div>
+    <div class="cprompt">
+      <div class="cprompt-l">Prompt IA</div>
+      <code>handheld shaky camera · steadicam smooth movement · tripod locked shot · POV first person</code>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<footer>
+  <div class="footer-brand">VIVE DE LO TUYO</div>
+  <a class="footer-link" href="https://www.skool.com/vivedelotuyo/about" target="_blank">↗ Únete en Skool</a>
+  <div class="footer-copy">Recurso exclusivo para miembros · No distribuir · vivedelotuyo.com</div>
+</footer>
+
+<script>
+function fc(cat,btn){
+  document.querySelectorAll('.npill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('section[data-cat]').forEach(s=>{
+    s.style.display=(cat==='all'||s.dataset.cat===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
